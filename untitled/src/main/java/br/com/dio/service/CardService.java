@@ -6,15 +6,15 @@ import br.com.dio.exception.CardFinishedException;
 import br.com.dio.exception.EntityNotFoundException;
 import br.com.dio.persistence.dao.BlockDAO;
 import br.com.dio.persistence.dao.CardDAO;
-import br.com.dio.persistence.entity.CardEntity;
+import br.com.dio.entity.CardEntity;
 import lombok.AllArgsConstructor;
 
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
 
-import static br.com.dio.persistence.entity.BoardColumnKindEnum.CANCEL;
-import static br.com.dio.persistence.entity.BoardColumnKindEnum.FINAL;
+import static br.com.dio.entity.BoardColumnKindEnum.CANCEL;
+import static br.com.dio.entity.BoardColumnKindEnum.FINAL;
 
 @AllArgsConstructor
 public class CardService {

@@ -3,7 +3,7 @@ package br.com.dio.service;
 import br.com.dio.dto.BoardDetailsDTO;
 import br.com.dio.persistence.dao.BoardColumnDAO;
 import br.com.dio.persistence.dao.BoardDAO;
-import br.com.dio.persistence.entity.BoardEntity;
+import br.com.dio.entity.BoardEntity;
 import lombok.AllArgsConstructor;
 
 import java.sql.Connection;
@@ -14,10 +14,6 @@ import java.util.Optional;
 public class BoardQueryService {
 
     private final Connection connection;
-
-    public BoardQueryService(Connection connection) {
-        this.connection = connection;
-    }
 
     public Optional<BoardEntity> findById(final Long id) throws SQLException {
         var dao = new BoardDAO(connection);

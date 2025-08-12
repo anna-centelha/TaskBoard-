@@ -1,8 +1,8 @@
 package br.com.dio.ui;
 
-import br.com.dio.persistence.entity.BoardColumnEntity;
-import br.com.dio.persistence.entity.BoardColumnKindEnum;
-import br.com.dio.persistence.entity.BoardEntity;
+import br.com.dio.entity.BoardColumnEntity;
+import br.com.dio.entity.BoardColumnKindEnum;
+import br.com.dio.entity.BoardEntity;
 import br.com.dio.service.BoardQueryService;
 import br.com.dio.service.BoardService;
 
@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Scanner;
 
 import static br.com.dio.persistence.config.ConnectionConfig.getConnection;
-import static br.com.dio.persistence.entity.BoardColumnKindEnum.*;
+import static br.com.dio.entity.BoardColumnKindEnum.*;
 
 public class MainMenu {
 

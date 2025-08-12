@@ -1,4 +1,4 @@
-package br.com.dio.persistence.entity;
+package br.com.dio.entity;
 
 import lombok.Data;
 

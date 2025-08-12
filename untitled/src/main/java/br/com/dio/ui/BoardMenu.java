@@ -1,9 +1,9 @@
 package br.com.dio.ui;
 
 import br.com.dio.dto.BoardColumnInfoDTO;
-import br.com.dio.persistence.entity.BoardColumnEntity;
-import br.com.dio.persistence.entity.BoardEntity;
-import br.com.dio.persistence.entity.CardEntity;
+import br.com.dio.entity.BoardColumnEntity;
+import br.com.dio.entity.BoardEntity;
+import br.com.dio.entity.CardEntity;
 import br.com.dio.service.BoardColumnQueryService;
 import br.com.dio.service.BoardQueryService;
 import br.com.dio.service.CardQueryService;
@@ -21,10 +21,6 @@ public class BoardMenu {
     private final Scanner scanner = new Scanner(System.in).useDelimiter("\n");
 
     private final BoardEntity entity;
-
-    public BoardMenu(br.com.dio.persistence.entity.BoardEntity b, BoardEntity entity) {
-        this.entity = entity;
-    }
 
     public void execute() {
         try {

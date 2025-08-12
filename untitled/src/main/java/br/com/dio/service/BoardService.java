@@ -2,7 +2,7 @@ package br.com.dio.service;
 
 import br.com.dio.persistence.dao.BoardColumnDAO;
 import br.com.dio.persistence.dao.BoardDAO;
-import br.com.dio.persistence.entity.BoardEntity;
+import br.com.dio.entity.BoardEntity;
 import lombok.AllArgsConstructor;
 
 import java.sql.Connection;

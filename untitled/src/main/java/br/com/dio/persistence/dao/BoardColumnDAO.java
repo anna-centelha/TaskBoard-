@@ -1,18 +1,18 @@
 package br.com.dio.persistence.dao;
 
 import br.com.dio.dto.BoardColumnDTO;
-import br.com.dio.persistence.entity.BoardColumnEntity;
-import br.com.dio.persistence.entity.CardEntity;
-import com.mysql.cj.jdbc.StatementImpl;
+import br.com.dio.entity.BoardColumnEntity;
+import br.com.dio.entity.CardEntity;
 import lombok.RequiredArgsConstructor;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static br.com.dio.persistence.entity.BoardColumnKindEnum.findByName;
+import static br.com.dio.entity.BoardColumnKindEnum.findByName;
 import static java.util.Objects.isNull;
 
 @RequiredArgsConstructor
@@ -22,18 +22,21 @@ public class BoardColumnDAO {
 
     public BoardColumnEntity insert(final BoardColumnEntity entity) throws SQLException {
         var sql = "INSERT INTO BOARDS_COLUMNS (name, `order`, kind, board_id) VALUES (?, ?, ?, ?);";
-        try(var statement = connection.prepareStatement(sql)){
+        try(var statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
             var i = 1;
             statement.setString(i ++, entity.getName());
             statement.setInt(i ++, entity.getOrder());
             statement.setString(i ++, entity.getKind().name());
             statement.setLong(i, entity.getBoard().getId());
             statement.executeUpdate();
-            if (statement instanceof StatementImpl impl){
-                entity.setId(impl.getLastInsertID());
+
+            try (var rs = statement.getGeneratedKeys()) {
+                if (rs.next()) {
+                    entity.setId(rs.getLong(1));
+                }
             }
-            return entity;
         }
+        return entity;
     }
 
     public List<BoardColumnEntity> findByBoardId(final Long boardId) throws SQLException{
@@ -57,18 +60,15 @@ public class BoardColumnDAO {
 
     public List<BoardColumnDTO> findByBoardIdWithDetails(final Long boardId) throws SQLException {
         List<BoardColumnDTO> dtos = new ArrayList<>();
-        var sql =
-                """
-                SELECT bc.id,
-                       bc.name,
-                       bc.kind,
-                       (SELECT COUNT(c.id)
-                               FROM CARDS c
-                              WHERE c.board_column_id = bc.id) cards_amount
-                  FROM BOARDS_COLUMNS bc
-                 WHERE board_id = ?
-                 ORDER BY `order`;
-                """;
+        var sql = "SELECT bc.id, " +
+                "       bc.name, " +
+                "       bc.kind, " +
+                "       (SELECT COUNT(c.id) " +
+                "              FROM CARDS c " +
+                "             WHERE c.board_column_id = bc.id) cards_amount " +
+                "  FROM BOARDS_COLUMNS bc " +
+                " WHERE board_id = ? " +
+                " ORDER BY `order`;";
         try(var statement = connection.prepareStatement(sql)){
             statement.setLong(1, boardId);
             statement.executeQuery();
@@ -87,18 +87,15 @@ public class BoardColumnDAO {
     }
 
     public Optional<BoardColumnEntity> findById(final Long boardId) throws SQLException{
-        var sql =
-                """
-                SELECT bc.name,
-                       bc.kind,
-                       c.id,
-                       c.title,
-                       c.description
-                  FROM BOARDS_COLUMNS bc
-                  LEFT JOIN CARDS c
-                    ON c.board_column_id = bc.id
-                 WHERE bc.id = ?;
-                """;
+        var sql = "SELECT bc.name, " +
+                "       bc.kind, " +
+                "       c.id, " +
+                "       c.title, " +
+                "       c.description " +
+                "  FROM BOARDS_COLUMNS bc " +
+                "  LEFT JOIN CARDS c " +
+                "    ON c.board_column_id = bc.id " +
+                " WHERE bc.id = ?;";
         try(var statement = connection.prepareStatement(sql)){
             statement.setLong(1, boardId);
             statement.executeQuery();
